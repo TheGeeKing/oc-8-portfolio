@@ -5,7 +5,7 @@ import { FaNodeJs } from "react-icons/fa";
 import { FaJava } from "react-icons/fa6";
 import {
   SiBun,
-  SiCss3,
+  SiCss,
   SiHtml5,
   SiJavascript,
   SiNextdotjs,
@@ -76,7 +76,7 @@ const techStackIcons: Record<keyof TechStack, IconObject> = {
   scss: { name: "SCSS", icon: BsFiletypeScss, href: "https://sass-lang.com" },
   css: {
     name: "CSS",
-    icon: SiCss3,
+    icon: SiCss,
     href: "https://developer.mozilla.org/docs/Web/CSS",
   },
 } as const;

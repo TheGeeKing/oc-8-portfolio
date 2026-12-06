@@ -3,7 +3,7 @@ import { type IconType } from "react-icons";
 import { BsFiletypeScss } from "react-icons/bs";
 import { FaRegHandPointer } from "react-icons/fa6";
 import {
-  SiCss3,
+  SiCss,
   SiDocker,
   SiHtml5,
   SiJavascript,
@@ -68,7 +68,7 @@ const techStackIcons: Record<keyof TechStack, IconObject> = {
   scss: { name: "SCSS", icon: BsFiletypeScss, href: "https://sass-lang.com" },
   css: {
     name: "CSS",
-    icon: SiCss3,
+    icon: SiCss,
     href: "https://developer.mozilla.org/docs/Web/CSS",
   },
   python: {

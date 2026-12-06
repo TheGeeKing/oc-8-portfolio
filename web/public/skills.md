@@ -25,6 +25,12 @@ Details: hooks, context/providers, local storage, rendu conditionnel, formulaire
 
 Usages: Morfo, Design Therapy, Projet L2, TinyCRUD, Kasa.
 
+### SolidJS
+
+Niveau: notions
+
+Usage: Hearth.
+
 ### Astro
 
 Niveau: notions
@@ -63,7 +69,13 @@ Niveau: application
 
 Details: gestionnaire de paquets, runtime TypeScript, bundler, tests.
 
-Usages: TinyCRUD, EDF Tempo Bot, Bun Chat.
+Usages: TinyCRUD, EDF Tempo Bot, Bun Chat, ScamGuard.
+
+### Rust
+
+Niveau: notions
+
+Usages: Hydranos, Hearth.
 
 ### NestJS
 
@@ -137,7 +149,7 @@ Niveau: application
 
 Details: base de donnees embarquee, stockage fichier.
 
-Usage: differents petits projets.
+Usages: ScamGuard, differents petits projets.
 
 ### Object Storage
 
@@ -201,7 +213,7 @@ Niveau: maitrise
 
 Details: Dockerfiles, multi-stage builds, volumes, Docker Compose, healthchecks, scaling.
 
-Usages: Design Therapy, Shell, Portfolio, tous mes projets self-hostes.
+Usages: Design Therapy, Shell, ScamGuard, Hydranos, Portfolio, tous mes projets self-hostes.
 
 ### Portainer
 

@@ -66,6 +66,12 @@ export const skillCategories: SkillCategory[] = [
         ],
       },
       {
+        name: "SolidJS",
+        level: "notions",
+        details: [],
+        usages: [{ type: "project", label: "Hearth", projectSlug: "hearth" }],
+      },
+      {
         name: "Astro",
         level: "notions",
         details: [],
@@ -158,6 +164,16 @@ export const skillCategories: SkillCategory[] = [
             label: "Bun Chat",
             projectSlug: "bun-chat",
           },
+          { type: "project", label: "ScamGuard", projectSlug: "scamguard" },
+        ],
+      },
+      {
+        name: "Rust",
+        level: "notions",
+        details: [],
+        usages: [
+          { type: "project", label: "Hydranos", projectSlug: "hydranos" },
+          { type: "project", label: "Hearth", projectSlug: "hearth" },
         ],
       },
       {
@@ -321,7 +337,10 @@ export const skillCategories: SkillCategory[] = [
         name: "SQLite",
         level: "application",
         details: ["embedded database", "file-based storage"],
-        usages: [{ type: "project", label: "Différents petits projets" }],
+        usages: [
+          { type: "project", label: "ScamGuard", projectSlug: "scamguard" },
+          { type: "project", label: "Différents petits projets" },
+        ],
       },
       {
         name: "DuckDB",
@@ -443,6 +462,8 @@ export const skillCategories: SkillCategory[] = [
         usages: [
           { type: "company", label: "Design Therapy" },
           { type: "project", label: "Shell", projectSlug: "shell" },
+          { type: "project", label: "ScamGuard", projectSlug: "scamguard" },
+          { type: "project", label: "Hydranos", projectSlug: "hydranos" },
           { type: "project", label: "Portfolio", projectSlug: "top" },
           { type: "project", label: "Tous mes projets self-hostés" },
         ],
@@ -546,6 +567,7 @@ export const skillCategories: SkillCategory[] = [
           { type: "company", label: "Morfo" },
           { type: "formation", label: "OpenClassrooms" },
           { type: "formation", label: "My Digital School" },
+          { type: "project", label: "Hydranos", projectSlug: "hydranos" },
           {
             type: "project",
             label: "Projets personnels",

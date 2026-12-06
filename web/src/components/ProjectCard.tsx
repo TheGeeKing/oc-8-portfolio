@@ -6,14 +6,19 @@ import { FaJava } from "react-icons/fa6";
 import {
   SiBun,
   SiCss,
+  SiDocker,
   SiHtml5,
   SiJavascript,
   SiNextdotjs,
   SiPhp,
   SiPython,
   SiReact,
+  SiRust,
   SiSocketdotio,
+  SiSolid,
+  SiSqlite,
   SiTailwindcss,
+  SiTauri,
   SiTypescript,
 } from "react-icons/si";
 
@@ -32,6 +37,11 @@ type TechStack = {
   tailwindcss?: boolean;
   scss?: boolean;
   css?: boolean;
+  rust?: boolean;
+  tauri?: boolean;
+  solidjs?: boolean;
+  docker?: boolean;
+  sqlite?: boolean;
 };
 
 type IconObject = {
@@ -79,6 +89,11 @@ const techStackIcons: Record<keyof TechStack, IconObject> = {
     icon: SiCss,
     href: "https://developer.mozilla.org/docs/Web/CSS",
   },
+  rust: { name: "Rust", icon: SiRust, href: "https://www.rust-lang.org" },
+  tauri: { name: "Tauri", icon: SiTauri, href: "https://tauri.app" },
+  solidjs: { name: "SolidJS", icon: SiSolid, href: "https://www.solidjs.com" },
+  docker: { name: "Docker", icon: SiDocker, href: "https://www.docker.com" },
+  sqlite: { name: "SQLite", icon: SiSqlite, href: "https://www.sqlite.org" },
 } as const;
 
 const Stack = ({

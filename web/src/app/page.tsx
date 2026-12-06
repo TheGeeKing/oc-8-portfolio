@@ -13,6 +13,24 @@ const profileUrl = siteConfig.url.toString();
 
 const projectJsonLdItems = [
   {
+    name: "Hearth",
+    description:
+      "Application de bureau de chat Matrix, rapide et privée, avec un backend Rust (Tauri) et une interface SolidJS.",
+    url: "https://github.com/TheGeeKing/hearth",
+  },
+  {
+    name: "Hydranos",
+    description:
+      "Contribution open source (plus de 60 pull requests fusionnées) à un client BitTorrent auto-hébergé écrit en Rust.",
+    url: "https://github.com/Kheopsian/Hydranos",
+  },
+  {
+    name: "ScamGuard",
+    description:
+      "Bot Discord auto-hébergé qui détecte les messages d'arnaque grâce à des signaux explicables.",
+    url: "https://github.com/TheGeeKing/ScamGuard",
+  },
+  {
     name: "Projet L2",
     description:
       "Site avec 3 jeux de cartes en ligne, réalisé en plusieurs phases de rush de 4 jours.",
@@ -210,17 +228,35 @@ export default function HomePage() {
           </div>
           <div className="grid scroll-mt-8 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 xl:[&>#new-york-city-bikes]:col-span-2 xl:[&>#tinycrud]:col-span-2 [&>*]:min-h-64">
             <ProjectCard
-              id="project-l2"
-              title="Projet L2"
-              description="Un site avec 3 jeux de cartes en ligne. Projet réalisé en plusieurs phases de rush de 4 jours."
-              link="https://projet-l2.home.mma.dev"
-              stack={{ react: true, javascript: true, socketio: true }}
+              id="hydranos"
+              title="Hydranos"
+              description="Contributeur sur un client BitTorrent auto-hébergé en Rust, conçu pour seeder plus d'un million de torrents depuis une seule machine : plus de 60 pull requests fusionnées."
+              link="https://github.com/Kheopsian/Hydranos"
+              stack={{ rust: true, javascript: true, docker: true }}
             />
             <ProjectCard
-              id="tam-mais-en-mieux"
-              title="Tam mais en mieux"
-              description="Une application mobile pour voir les horaires des transports en commun de Montpellier."
-              stack={{ react: true, typescript: true }}
+              id="hearth"
+              title="Hearth"
+              description="Une application de bureau de chat sur le réseau Matrix, rapide et privée, avec chiffrement de bout en bout, GIFs, stickers et emojis personnalisés. Backend Rust avec Tauri et interface SolidJS."
+              link="https://github.com/TheGeeKing/hearth"
+              stack={{
+                rust: true,
+                tauri: true,
+                solidjs: true,
+                typescript: true,
+              }}
+            />
+            <ProjectCard
+              id="scamguard"
+              title="ScamGuard"
+              description="Un bot Discord auto-hébergé qui détecte les messages d'arnaque grâce à des signaux de texte et de comportement explicables, et à des empreintes SHA-256 d'images. Un seul process Bun avec SQLite."
+              link="https://github.com/TheGeeKing/ScamGuard"
+              stack={{
+                typescript: true,
+                bun: true,
+                sqlite: true,
+                docker: true,
+              }}
             />
             <ProjectCard
               id="new-york-city-bikes"
@@ -235,10 +271,11 @@ export default function HomePage() {
               }}
             />
             <ProjectCard
-              id="control-my-spotify"
-              title="Control My Spotify"
-              description="Un site pour que n'importe qui puisse ajouter des morceaux à ma queue Spotify."
-              stack={{ react: true, typescript: true, nextjs: true }}
+              id="project-l2"
+              title="Projet L2"
+              description="Un site avec 3 jeux de cartes en ligne. Projet réalisé en plusieurs phases de rush de 4 jours."
+              link="https://projet-l2.home.mma.dev"
+              stack={{ react: true, javascript: true, socketio: true }}
             />
             <ProjectCard
               id="tinycrud"
@@ -251,6 +288,18 @@ export default function HomePage() {
                 typescript: true,
                 tailwindcss: true,
               }}
+            />
+            <ProjectCard
+              id="tam-mais-en-mieux"
+              title="Tam mais en mieux"
+              description="Une application mobile pour voir les horaires des transports en commun de Montpellier."
+              stack={{ react: true, typescript: true }}
+            />
+            <ProjectCard
+              id="control-my-spotify"
+              title="Control My Spotify"
+              description="Un site pour que n'importe qui puisse ajouter des morceaux à ma queue Spotify."
+              stack={{ react: true, typescript: true, nextjs: true }}
             />
             <ProjectCard
               id="no-thank-you"

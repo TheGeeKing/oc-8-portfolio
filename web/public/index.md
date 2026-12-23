@@ -23,7 +23,7 @@ Voir le detail des competences: [/skills](/skills)
 ## Projets personnels
 
 - [Hearth](https://github.com/TheGeeKing/hearth): application de bureau de chat Matrix, rapide et privee, backend Rust (Tauri) et interface SolidJS.
-- [Hydranos](https://github.com/Kheopsian/Hydranos): contribution a un client BitTorrent auto-heberge en Rust, plus de 60 pull requests fusionnees.
+- [Hydranos](https://github.com/Kheopsian/Hydranos): contribution a un client BitTorrent auto-heberge en Rust, plus de 140 pull requests fusionnees.
 - [ScamGuard](https://github.com/TheGeeKing/ScamGuard): bot Discord auto-heberge detectant les messages d'arnaque avec des signaux explicables.
 - [Projet L2](https://projet-l2.home.mma.dev): site avec 3 jeux de cartes en ligne, realise en plusieurs phases de rush de 4 jours.
 - Tam mais en mieux: application mobile pour voir les horaires des transports en commun de Montpellier.

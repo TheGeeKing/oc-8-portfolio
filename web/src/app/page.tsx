@@ -21,7 +21,7 @@ const projectJsonLdItems = [
   {
     name: "Hydranos",
     description:
-      "Contribution open source (plus de 60 pull requests fusionnées) à un client BitTorrent auto-hébergé écrit en Rust.",
+      "Contribution open source (plus de 140 pull requests fusionnées) à un client BitTorrent auto-hébergé écrit en Rust.",
     url: "https://github.com/Kheopsian/Hydranos",
   },
   {
@@ -230,7 +230,7 @@ export default function HomePage() {
             <ProjectCard
               id="hydranos"
               title="Hydranos"
-              description="Contributeur sur un client BitTorrent auto-hébergé en Rust, conçu pour seeder plus d'un million de torrents depuis une seule machine : plus de 60 pull requests fusionnées."
+              description="Contributeur sur un client BitTorrent auto-hébergé en Rust, conçu pour seeder plus d'un million de torrents depuis une seule machine : plus de 140 pull requests fusionnées."
               link="https://github.com/Kheopsian/Hydranos"
               stack={{ rust: true, javascript: true, docker: true }}
             />

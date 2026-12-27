@@ -21,7 +21,7 @@ const recentProjects = [
     id: "rusttask",
     name: "RustTask",
     description:
-      "Gestionnaire de tâches Windows natif, écrit en Rust avec Win32, conçu pour rester rapide même sur une machine chargée.",
+      "Gestionnaire de tâches Windows natif, écrit en Rust avec Win32, conçu pour s’ouvrir instantanément.",
     url: "https://github.com/TheGeeKing/RustTask",
     stack: { rust: true, win32: true },
   },

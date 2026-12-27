@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Marc-Antoine Mouttet",
   title: "Marc-Antoine Mouttet | Développeur full-stack et DevOps",
   description:
-    "Développeur full-stack et DevOps à Montpellier, à la recherche d'une alternance. Découvrez mes projets React, TypeScript, Node.js et Docker.",
+    "Développeur full-stack et DevOps à Montpellier. Découvrez mes projets React, TypeScript, Node.js et Docker.",
   url: new URL("https://mma.dev"),
   locale: "fr_FR",
   links: {

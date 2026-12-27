@@ -52,7 +52,7 @@ export default function OpenGraphImage() {
             color: "rgba(244,241,234,0.7)",
           }}
         >
-          À la recherche d'une alternance · Montpellier
+          Montpellier
         </div>
       </div>
       <div

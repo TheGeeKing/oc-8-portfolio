@@ -32,7 +32,8 @@ ENV SKIP_ENV_VALIDATION=true
 ENV DOCKER_BUILD=true
 ENV NODE_ENV=production
 
-RUN \
+RUN --mount=type=cache,target=/app/.next/cache \
+  --mount=type=secret,id=contributions_github_token,env=CONTRIBUTIONS_GITHUB_TOKEN \
   if [ -f yarn.lock ]; then yarn run build; \
   elif [ -f package-lock.json ]; then npm run build; \
   elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm run build; \

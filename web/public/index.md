@@ -20,10 +20,17 @@ Je travaille principalement avec React, Next.js, TypeScript et Node.js, du front
 
 Voir le detail des competences: [/skills](/skills)
 
+## Contributions open source
+
+- [Hydranos](https://github.com/Kheopsian/Hydranos/pulls?q=is%3Apr+author%3ATheGeeKing), client BitTorrent auto-hébergé en Rust. PR fusionnées : [−68 % de mémoire active et −81 % d’allocations mémoire](https://github.com/Kheopsian/Hydranos/pull/142), [−38 % de CPU en upload chiffré](https://github.com/Kheopsian/Hydranos/pull/301), [jusqu’à −80 % de CPU sur la liste des torrents](https://github.com/Kheopsian/Hydranos/pull/299) et [jusqu’à −71 % de CPU à l’ouverture des connexions chiffrées](https://github.com/Kheopsian/Hydranos/pull/300).
+- [CrowdSec Web UI](https://github.com/TheDuffman85/crowdsec-web-ui/pulls?q=is%3Apr+author%3ATheGeeKing), interface web de gestion de CrowdSec. [PR fusionnée : −65 % de mémoire au repos, −46 % de mémoire au pic et −80 % de temps au premier chargement du tableau de bord filtré](https://github.com/TheDuffman85/crowdsec-web-ui/pull/609).
+- [CrowdSec](https://github.com/crowdsecurity/crowdsec/pulls?q=is%3Apr+author%3ATheGeeKing), moteur collaboratif de détection et de prévention d’intrusions. Mesures sur des PR ouvertes : [−99 % de CPU par recherche d’IP](https://github.com/crowdsecurity/crowdsec/pull/4955), [−75 % de temps de collecte des métriques](https://github.com/crowdsecurity/crowdsec/pull/4954) et [liste complète des alertes 5× plus rapide](https://github.com/crowdsecurity/crowdsec/pull/4958).
+- [CrowdSec Firewall Bouncer](https://github.com/crowdsecurity/cs-firewall-bouncer/pulls?q=is%3Apr+author%3ATheGeeKing), composant qui applique les décisions CrowdSec au pare-feu. Mesures sur des PR ouvertes : [lecture des listes nftables jusqu’à 6,6× plus rapide](https://github.com/crowdsecurity/cs-firewall-bouncer/pull/532) et [−91 % de CPU et −89 % d’allocations mémoire pour le comptage des IP bloquées](https://github.com/crowdsecurity/cs-firewall-bouncer/pull/531).
+- **OwnTracks**, solution auto-hébergée de suivi des déplacements. Contributions sur [Android](https://github.com/owntracks/android/pulls?q=is%3Apr+author%3ATheGeeKing), [Recorder](https://github.com/owntracks/recorder/pulls?q=is%3Apr+author%3ATheGeeKing) et [Frontend](https://github.com/owntracks/frontend/pulls?q=is%3Apr+author%3ATheGeeKing). [−93 % de temps de récupération de l’historique importé dans Recorder, PR ouverte](https://github.com/owntracks/recorder/pull/600). [205 000 positions affichées sans plantage dans Frontend, PR fermée sans fusion](https://github.com/owntracks/frontend/pull/176).
+
 ## Projets personnels
 
 - [Hearth](https://github.com/TheGeeKing/hearth): application de bureau de chat Matrix, rapide et privee, backend Rust (Tauri) et interface SolidJS.
-- [Hydranos](https://github.com/Kheopsian/Hydranos): contribution a un client BitTorrent auto-heberge en Rust, plus de 140 pull requests fusionnees.
 - [ScamGuard](https://github.com/TheGeeKing/ScamGuard): bot Discord auto-heberge detectant les messages d'arnaque avec des signaux explicables.
 - [Projet L2](https://projet-l2.home.mma.dev): site avec 3 jeux de cartes en ligne, realise en plusieurs phases de rush de 4 jours.
 - Tam mais en mieux: application mobile pour voir les horaires des transports en commun de Montpellier.

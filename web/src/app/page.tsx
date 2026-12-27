@@ -7,6 +7,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectCardTargetSync } from "@/components/ProjectCardTargetSync";
 import { Section } from "@/components/Section";
 import { SkillCard } from "@/components/SkillCard";
+import { OpenSourceContributions } from "./OpenSourceContributions";
 import { siteConfig } from "./seo";
 
 const profileUrl = siteConfig.url.toString();
@@ -17,12 +18,6 @@ const projectJsonLdItems = [
     description:
       "Application de bureau de chat Matrix, rapide et privée, avec un backend Rust (Tauri) et une interface SolidJS.",
     url: "https://github.com/TheGeeKing/hearth",
-  },
-  {
-    name: "Hydranos",
-    description:
-      "Contribution open source (plus de 140 pull requests fusionnées) à un client BitTorrent auto-hébergé écrit en Rust.",
-    url: "https://github.com/Kheopsian/Hydranos",
   },
   {
     name: "ScamGuard",
@@ -74,6 +69,11 @@ const profileJsonLd = {
   name: siteConfig.title,
   description: siteConfig.description,
   inLanguage: "fr-FR",
+  hasPart: {
+    "@type": "WebPageElement",
+    "@id": `${profileUrl}#contributions`,
+    name: "Contributions open source",
+  },
   mainEntity: {
     "@type": "Person",
     "@id": `${profileUrl}#person`,
@@ -223,17 +223,11 @@ export default function HomePage() {
               </Card>
             </div>
           </div>
+          <OpenSourceContributions />
           <div id="projets">
             <Section title="Projets personnels" />
           </div>
           <div className="grid scroll-mt-8 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 xl:[&>#new-york-city-bikes]:col-span-2 xl:[&>#tinycrud]:col-span-2 [&>*]:min-h-64">
-            <ProjectCard
-              id="hydranos"
-              title="Hydranos"
-              description="Contributeur sur un client BitTorrent auto-hébergé en Rust, conçu pour seeder plus d'un million de torrents depuis une seule machine : plus de 140 pull requests fusionnées."
-              link="https://github.com/Kheopsian/Hydranos"
-              stack={{ rust: true, javascript: true, docker: true }}
-            />
             <ProjectCard
               id="hearth"
               title="Hearth"

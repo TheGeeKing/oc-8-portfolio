@@ -139,7 +139,7 @@ const cards = [
       {
         // owntracks/recorder #600 (ouverte) : 125 à 8,5 s sur 205 685 positions générées sans tzname.
         value: "−93 %",
-        label: "de temps de récupération de l’historique importé",
+        label: "de temps de chargement de l’historique",
       },
       {
         // owntracks/frontend #176 (fermée sans fusion) : blocage cumulé de 25 s à moins de 0,05 s pour 30 543 positions sous Chromium.

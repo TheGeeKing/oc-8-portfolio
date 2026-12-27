@@ -30,8 +30,10 @@ Voir le detail des competences: [/skills](/skills)
 
 ## Projets personnels
 
-- [Hearth](https://github.com/TheGeeKing/hearth): application de bureau de chat Matrix, rapide et privee, backend Rust (Tauri) et interface SolidJS.
-- [ScamGuard](https://github.com/TheGeeKing/ScamGuard): bot Discord auto-heberge detectant les messages d'arnaque avec des signaux explicables.
+- [RustTask](https://github.com/TheGeeKing/RustTask) — gestionnaire de tâches Windows natif, écrit en Rust avec Win32, conçu pour rester rapide même sur une machine chargée.
+- [RustSniffer](https://github.com/TheGeeKing/RustSniffer) — visualiseur multiplateforme de l’espace disque en Rust. Jusqu’à 3,4× plus rapide que WinDirStat et 29× plus rapide que SpaceSniffer.
+- [Hearth](https://github.com/TheGeeKing/hearth) — client de messagerie Matrix pour Windows, Linux et Android, avec chiffrement de bout en bout, appels audio et vidéo, GIFs, stickers et emojis personnalisés.
+- [ScamGuard](https://github.com/TheGeeKing/ScamGuard) — bot Discord auto-hébergé qui repère les arnaques en analysant les messages, l’activité des comptes et les empreintes perceptuelles des images.
 - [Projet L2](https://projet-l2.home.mma.dev): site avec 3 jeux de cartes en ligne, realise en plusieurs phases de rush de 4 jours.
 - Tam mais en mieux: application mobile pour voir les horaires des transports en commun de Montpellier.
 - [New York City Bikes](https://nyc-bike-stats.mma.dev): optimisation de performance avec une base de donnees de plus de 25 millions de lignes.

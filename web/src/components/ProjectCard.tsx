@@ -2,8 +2,9 @@ import Link from "next/link";
 import { type IconType } from "react-icons";
 import { BsFiletypeScss } from "react-icons/bs";
 import { FaNodeJs } from "react-icons/fa";
-import { FaJava } from "react-icons/fa6";
+import { FaJava, FaWindows } from "react-icons/fa6";
 import {
+  SiAndroid,
   SiBun,
   SiCss,
   SiDocker,
@@ -38,10 +39,12 @@ type TechStack = {
   scss?: boolean;
   css?: boolean;
   rust?: boolean;
+  win32?: boolean;
   tauri?: boolean;
   solidjs?: boolean;
   docker?: boolean;
   sqlite?: boolean;
+  android?: boolean;
 };
 
 type IconObject = {
@@ -90,10 +93,16 @@ const techStackIcons: Record<keyof TechStack, IconObject> = {
     href: "https://developer.mozilla.org/docs/Web/CSS",
   },
   rust: { name: "Rust", icon: SiRust, href: "https://www.rust-lang.org" },
+  win32: {
+    name: "Win32 (Windows)",
+    icon: FaWindows,
+    href: "https://learn.microsoft.com/windows/win32/",
+  },
   tauri: { name: "Tauri", icon: SiTauri, href: "https://tauri.app" },
   solidjs: { name: "SolidJS", icon: SiSolid, href: "https://www.solidjs.com" },
   docker: { name: "Docker", icon: SiDocker, href: "https://www.docker.com" },
   sqlite: { name: "SQLite", icon: SiSqlite, href: "https://www.sqlite.org" },
+  android: { name: "Android", icon: SiAndroid, href: "https://www.android.com/" },
 } as const;
 
 const Stack = ({
@@ -101,16 +110,26 @@ const Stack = ({
   ...props
 }: TechStack & { canBeLink?: boolean }) => {
   return (
-    <div className="flex gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       {Object.entries(techStackIcons).map(
         ([key, { icon: Icon, name, href }]) => {
           if (props[key as keyof TechStack]) {
+            const indicator = (
+              <Icon
+                className="h-6 w-6"
+                role="img"
+                aria-label={name}
+                title={name}
+              />
+            );
             if (canBeLink) {
-              <Link href={href} key={name} rel="noopener" target="_blank">
-                <Icon key={key} className="h-6 w-6" title={name} />
-              </Link>;
+              return (
+                <Link href={href} key={key} rel="noopener" target="_blank">
+                  {indicator}
+                </Link>
+              );
             }
-            return <Icon key={key} className="h-6 w-6" title={name} />;
+            return <span key={key}>{indicator}</span>;
           }
           return null;
         },

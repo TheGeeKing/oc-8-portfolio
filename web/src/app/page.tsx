@@ -11,18 +11,41 @@ import { OpenSourceContributions } from "./OpenSourceContributions";
 import { siteConfig } from "./seo";
 
 const profileUrl = siteConfig.url.toString();
+const hearthDescription =
+  "Client de messagerie Matrix pour Windows, Linux et Android, avec chiffrement de bout en bout, appels audio et vidéo, GIFs, stickers et emojis personnalisés.";
+const scamGuardDescription =
+  "Bot Discord auto-hébergé qui repère les arnaques en analysant les messages, l’activité des comptes et les empreintes perceptuelles des images.";
+
+const recentProjects = [
+  {
+    id: "rusttask",
+    name: "RustTask",
+    description:
+      "Gestionnaire de tâches Windows natif, écrit en Rust avec Win32, conçu pour rester rapide même sur une machine chargée.",
+    url: "https://github.com/TheGeeKing/RustTask",
+    stack: { rust: true, win32: true },
+  },
+  {
+    id: "rustsniffer",
+    name: "RustSniffer",
+    // Benchmark du README : 6,8 millions de fichiers, 16 s contre 54 s et 472 s.
+    description:
+      "Visualiseur multiplateforme de l’espace disque en Rust. Jusqu’à 3,4× plus rapide que WinDirStat et 29× plus rapide que SpaceSniffer.",
+    url: "https://github.com/TheGeeKing/RustSniffer",
+    stack: { rust: true },
+  },
+] as const;
 
 const projectJsonLdItems = [
+  ...recentProjects,
   {
     name: "Hearth",
-    description:
-      "Application de bureau de chat Matrix, rapide et privée, avec un backend Rust (Tauri) et une interface SolidJS.",
+    description: hearthDescription,
     url: "https://github.com/TheGeeKing/hearth",
   },
   {
     name: "ScamGuard",
-    description:
-      "Bot Discord auto-hébergé qui détecte les messages d'arnaque grâce à des signaux explicables.",
+    description: scamGuardDescription,
     url: "https://github.com/TheGeeKing/ScamGuard",
   },
   {
@@ -227,23 +250,34 @@ export default function HomePage() {
           <div id="projets">
             <Section title="Projets personnels" />
           </div>
-          <div className="grid scroll-mt-8 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 xl:[&>#new-york-city-bikes]:col-span-2 xl:[&>#tinycrud]:col-span-2 [&>*]:min-h-64">
+          <div className="grid scroll-mt-8 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 [&>*]:min-h-64">
+            {recentProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                id={project.id}
+                title={project.name}
+                description={project.description}
+                link={project.url}
+                stack={project.stack}
+              />
+            ))}
             <ProjectCard
               id="hearth"
               title="Hearth"
-              description="Une application de bureau de chat sur le réseau Matrix, rapide et privée, avec chiffrement de bout en bout, GIFs, stickers et emojis personnalisés. Backend Rust avec Tauri et interface SolidJS."
+              description={hearthDescription}
               link="https://github.com/TheGeeKing/hearth"
               stack={{
                 rust: true,
                 tauri: true,
                 solidjs: true,
                 typescript: true,
+                android: true,
               }}
             />
             <ProjectCard
               id="scamguard"
               title="ScamGuard"
-              description="Un bot Discord auto-hébergé qui détecte les messages d'arnaque grâce à des signaux de texte et de comportement explicables, et à des empreintes SHA-256 d'images. Un seul process Bun avec SQLite."
+              description={scamGuardDescription}
               link="https://github.com/TheGeeKing/ScamGuard"
               stack={{
                 typescript: true,

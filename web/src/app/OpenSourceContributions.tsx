@@ -142,9 +142,9 @@ const cards = [
         label: "de temps de récupération de l’historique importé",
       },
       {
-        // owntracks/frontend #176 (fermée sans fusion) : 205 685 positions, déplacement et zoom sous Chromium.
-        value: "205 000",
-        label: "positions affichées sans plantage",
+        // owntracks/frontend #176 (fermée sans fusion) : blocage cumulé de 25 s à moins de 0,05 s pour 30 543 positions sous Chromium.
+        value: "−99,8 %",
+        label: "de temps de blocage à l’affichage des positions",
       },
     ],
   },

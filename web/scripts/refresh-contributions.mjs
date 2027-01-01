@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 
 const cache = new URL("../.next/cache/", import.meta.url);
 const target = new URL("contributions.json", cache);
@@ -10,7 +10,64 @@ const headers = {
   ...(token ? { Authorization: `Bearer ${token}` } : {}),
 };
 
+// An integration can be recorded by the upstream maintainer outside GitHub's merge button.
+// D3X #10-14 are confirmed on the upstream default branch.
+// The three coauthored PRs were opened by someone else, so the author search omits them.
+// Spicetify CLI #1025, #1046, #1060: maintainers explicitly confirmed manual merges.
+// Hydranos #154: squash landed as bf402fc; Spicetify #1189: same patch landed via #1199.
+// EasyInstall #15: maintainer confirmed fix on dev.
+const integrated = new Set([
+  6567153865, 1034357254, 1057823918, 985808275, 993569411, 998573585,
+  7338357618, 7338360229, 7338363903, 7338366342, 7338713398,
+]);
+const coauthored = [
+  ["Kheopsian/Hydranos", 218],
+  ["Kheopsian/Hydranos", 219],
+  ["Valeriaberek/GitProjet", 3],
+];
+
+async function collectStars() {
+  const fallback = JSON.parse(
+    await readFile(
+      new URL("../src/app/contributions.snapshot.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const stars = { ...fallback.stars };
+  try {
+    const previous = JSON.parse(await readFile(target, "utf8"));
+    for (const repo of Object.keys(stars)) {
+      if (Number.isInteger(previous.stars?.[repo]) && previous.stars[repo] >= 0)
+        stars[repo] = previous.stars[repo];
+    }
+  } catch {
+    /* No previous cached stars. */
+  }
+  const signal = AbortSignal.timeout(6000);
+  await Promise.all(
+    Object.keys(stars).map(async (repo) => {
+      try {
+        const response = await fetch("https://api.github.com/repos/" + repo, {
+          headers,
+          signal,
+        });
+        if (!response.ok) return;
+        const result = await response.json();
+        if (
+          Number.isInteger(result.stargazers_count) &&
+          result.stargazers_count >= 0
+        )
+          stars[repo] = result.stargazers_count;
+      } catch {
+        /* Keep the last known count. */
+      }
+    }),
+  );
+  return stars;
+}
+
 async function collect() {
+  const seenPulls = new Set();
   const repositories = new Map();
   const seen = new Set();
   const signal = AbortSignal.timeout(8000);
@@ -56,16 +113,29 @@ async function collect() {
       }
 
       seen.add(pr.id);
+      seenPulls.add(`${repo.toLowerCase()}#${pr.number}`);
       const counts = repositories.get(repo) ?? [0, 0, 0];
-      const index = pr.pull_request.merged_at ? 0 : pr.state === "open" ? 1 : 2;
+      const merged =
+        pr.pull_request.merged_at ||
+        (pr.state === "closed" && integrated.has(pr.id));
+      const index = merged ? 0 : pr.state === "open" ? 1 : 2;
       counts[index]++;
       repositories.set(repo, counts);
     }
   }
 
+  for (const [repo, number] of coauthored) {
+    if (seenPulls.has(repo.toLowerCase() + "#" + number)) continue;
+    const counts = repositories.get(repo) ?? [0, 0, 0];
+    counts[0]++;
+    repositories.set(repo, counts);
+  }
+
   return {
+    version: 4,
     date: new Date().toISOString().slice(0, 10),
     repositories: Object.fromEntries(repositories),
+    stars: await collectStars(),
   };
 }
 

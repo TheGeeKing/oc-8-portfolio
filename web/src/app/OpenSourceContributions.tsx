@@ -7,8 +7,10 @@ import fallback from "./contributions.snapshot.json";
 
 const count = z.number().int().nonnegative();
 const snapshotSchema = z.object({
+  version: z.literal(4),
   date: z.iso.date(),
   repositories: z.record(z.string(), z.tuple([count, count, count])),
+  stars: z.record(z.string(), count).optional(),
 });
 
 function getSnapshot() {
@@ -17,13 +19,40 @@ function getSnapshot() {
       join(process.cwd(), ".next/cache/contributions.json"),
       "utf8",
     );
-    return snapshotSchema.parse(JSON.parse(cache));
+    const snapshot = snapshotSchema.parse(JSON.parse(cache));
+    return snapshot.date >= fallback.date
+      ? snapshot
+      : snapshotSchema.parse(fallback);
   } catch {
     return snapshotSchema.parse(fallback);
   }
 }
 
 const cards = [
+  {
+    id: "crowdsec",
+    name: "CrowdSec",
+    repos: ["crowdsecurity/crowdsec"],
+    description:
+      "Moteur collaboratif de détection et de prévention d’intrusions.",
+    benchmarks: [
+      {
+        // PR #4955: recherche IP seule sur SQLite, de 33-35 ms a 0,1 ms.
+        value: "−99 %",
+        label: "de temps de recherche par IP",
+      },
+      {
+        // PR #4954 : collecte de 0,67 à 0,16 s sur SQLite avec 1,57 million de décisions.
+        value: "−75 %",
+        label: "de temps de collecte des métriques",
+      },
+      {
+        // PR #4958 : liste de 20 000 alertes générées sur SQLite, de 27,5 à 5,5 s.
+        value: "5×",
+        label: "plus rapide pour lister toutes les alertes",
+      },
+    ],
+  },
   {
     id: "hydranos",
     name: "Hydranos",
@@ -78,30 +107,6 @@ const cards = [
       {
         value: "−80 %",
         label: "de temps au premier chargement du tableau de bord filtré",
-      },
-    ],
-  },
-  {
-    id: "crowdsec",
-    name: "CrowdSec",
-    repos: ["crowdsecurity/crowdsec"],
-    description:
-      "Moteur collaboratif de détection et de prévention d’intrusions.",
-    benchmarks: [
-      {
-        // PR #4955: temps CPU par recherche sur SQLite, de 46,9 à 0,6 ms.
-        value: "−99 %",
-        label: "de CPU par recherche d’IP",
-      },
-      {
-        // PR #4954 : collecte de 0,67 à 0,16 s sur SQLite avec 1,57 million de décisions.
-        value: "−75 %",
-        label: "de temps de collecte des métriques",
-      },
-      {
-        // PR #4958 : liste de 20 000 alertes générées sur SQLite, de 27,5 à 5,5 s.
-        value: "5×",
-        label: "plus rapide pour lister toutes les alertes",
       },
     ],
   },
@@ -188,20 +193,64 @@ function sumCounts(counts: Counts[]): Counts {
   );
 }
 
+const compactStars = new Intl.NumberFormat("fr-FR", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+function RepositoryStars({
+  value,
+  multiple = false,
+}: {
+  value?: number;
+  multiple?: boolean;
+}) {
+  if (value === undefined) return null;
+  return (
+    <span
+      className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-white/60"
+      title={
+        value.toLocaleString("fr-FR") +
+        " étoiles GitHub" +
+        (multiple ? " (total des dépôts)" : "")
+      }
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="size-3.5 shrink-0"
+      >
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+      </svg>
+      {compactStars.format(value)}
+    </span>
+  );
+}
+
 function ContributionCard({
   card,
   counts: [merged, open],
+  stars,
 }: {
   card: Contribution;
   counts: Counts;
+  stars?: number;
 }) {
   return (
     <article id={card.id} className="project-card scroll-mt-8">
       <Card className="p-6">
         <div className="space-y-2">
-          <h3 className="text-2xl font-semibold tracking-[-0.025em]">
-            {card.name}
-          </h3>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-2xl font-semibold tracking-[-0.025em]">
+              {card.name}
+            </h3>
+            <RepositoryStars value={stars} multiple={card.repos.length > 1} />
+          </div>
           <p className="leading-6 text-white/70">{card.description}</p>
           <p className="text-sm text-white/65">
             {merged} PR fusionnée{merged > 1 ? "s" : ""} · {open} ouverte
@@ -260,7 +309,18 @@ function ContributionCard({
 }
 
 export function OpenSourceContributions() {
-  const { date, repositories } = getSnapshot();
+  const { date, repositories, stars } = getSnapshot();
+  const starsByRepo = new Map(
+    Object.entries({ ...fallback.stars, ...stars }).map(([repo, value]) => [
+      repo.toLowerCase(),
+      value,
+    ]),
+  );
+  const starsForRepos = (repos: string[]) => {
+    const values = repos.map((repo) => starsByRepo.get(repo.toLowerCase()));
+    if (values.some((value) => value === undefined)) return undefined;
+    return values.reduce<number>((total, value) => total + (value ?? 0), 0);
+  };
   const countsByRepo = new Map(
     Object.entries(repositories).map(([repo, counts]) => [
       repo.toLowerCase(),
@@ -270,6 +330,7 @@ export function OpenSourceContributions() {
   const [merged, open, closed] = sumCounts(Array.from(countsByRepo.values()));
   const contributions = cards.map((card) => ({
     card,
+    stars: starsForRepos(card.repos),
     counts: sumCounts(
       card.repos.map(
         (repo) => countsByRepo.get(repo.toLowerCase()) ?? [0, 0, 0],
@@ -293,21 +354,34 @@ export function OpenSourceContributions() {
         <time dateTime={date}>{formattedDate}</time>.
       </p>
       <div className="grid gap-4 md:grid-cols-2">
-        {contributions.slice(0, 2).map(({ card, counts }) => (
-          <ContributionCard key={card.id} card={card} counts={counts} />
+        {contributions.slice(0, 2).map(({ card, counts, stars }) => (
+          <ContributionCard
+            key={card.id}
+            card={card}
+            counts={counts}
+            stars={stars}
+          />
         ))}
       </div>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {contributions.slice(2).map(({ card, counts }) => (
-          <ContributionCard key={card.id} card={card} counts={counts} />
+        {contributions.slice(2).map(({ card, counts, stars }) => (
+          <ContributionCard
+            key={card.id}
+            card={card}
+            counts={counts}
+            stars={stars}
+          />
         ))}
       </div>
       <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
         <p className="text-white/65">Autres contributions fusionnées</p>
         {otherContributions.map(({ name, repo }) => (
-          <a key={repo} className={linkStyle} href={pullsUrl(repo)}>
-            {name} ({countsByRepo.get(repo.toLowerCase())?.[0] ?? 0}) ↗
-          </a>
+          <span key={repo} className="inline-flex items-center gap-2">
+            <a className={linkStyle} href={pullsUrl(repo)}>
+              {name} ({countsByRepo.get(repo.toLowerCase())?.[0] ?? 0}) ↗
+            </a>
+            <RepositoryStars value={starsByRepo.get(repo.toLowerCase())} />
+          </span>
         ))}
       </div>
     </section>

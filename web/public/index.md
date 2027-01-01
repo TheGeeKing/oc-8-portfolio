@@ -22,11 +22,53 @@ Voir le detail des competences: [/skills](/skills)
 
 ## Contributions open source
 
-- [Hydranos](https://github.com/Kheopsian/Hydranos/pulls?q=is%3Apr+author%3ATheGeeKing), client BitTorrent auto-hébergé en Rust. PR fusionnées : [−68 % de mémoire active et −81 % d’allocations mémoire](https://github.com/Kheopsian/Hydranos/pull/142), [−38 % de CPU en upload chiffré](https://github.com/Kheopsian/Hydranos/pull/301), [jusqu’à −80 % de CPU sur la liste des torrents](https://github.com/Kheopsian/Hydranos/pull/299) et [jusqu’à −71 % de CPU à l’ouverture des connexions chiffrées](https://github.com/Kheopsian/Hydranos/pull/300).
-- [CrowdSec Web UI](https://github.com/TheDuffman85/crowdsec-web-ui/pulls?q=is%3Apr+author%3ATheGeeKing), interface web de gestion de CrowdSec. [PR fusionnée : −65 % de mémoire au repos, −46 % de mémoire au pic et −80 % de temps au premier chargement du tableau de bord filtré](https://github.com/TheDuffman85/crowdsec-web-ui/pull/609).
-- [CrowdSec](https://github.com/crowdsecurity/crowdsec/pulls?q=is%3Apr+author%3ATheGeeKing), moteur collaboratif de détection et de prévention d’intrusions. Mesures sur des PR ouvertes : [−99 % de CPU par recherche d’IP](https://github.com/crowdsecurity/crowdsec/pull/4955), [−75 % de temps de collecte des métriques](https://github.com/crowdsecurity/crowdsec/pull/4954) et [liste complète des alertes 5× plus rapide](https://github.com/crowdsecurity/crowdsec/pull/4958).
-- [CrowdSec Firewall Bouncer](https://github.com/crowdsecurity/cs-firewall-bouncer/pulls?q=is%3Apr+author%3ATheGeeKing), composant qui applique les décisions CrowdSec au pare-feu. Mesures sur des PR ouvertes : [lecture des listes nftables jusqu’à 6,6× plus rapide](https://github.com/crowdsecurity/cs-firewall-bouncer/pull/532) et [−91 % de CPU et −89 % d’allocations mémoire pour le comptage des IP bloquées](https://github.com/crowdsecurity/cs-firewall-bouncer/pull/531).
-- **OwnTracks**, solution auto-hébergée de suivi des déplacements. Contributions sur [Android](https://github.com/owntracks/android/pulls?q=is%3Apr+author%3ATheGeeKing), [Recorder](https://github.com/owntracks/recorder/pulls?q=is%3Apr+author%3ATheGeeKing) et [Frontend](https://github.com/owntracks/frontend/pulls?q=is%3Apr+author%3ATheGeeKing). [−93 % de temps de chargement de l’historique](https://github.com/owntracks/recorder/pull/600) (PR ouverte dans Recorder, de 125 à 8,5 s sur 205 685 positions générées sans `tzname`). [−99,8 % de temps de blocage à l’affichage des positions dans Frontend, PR fermée sans fusion](https://github.com/owntracks/frontend/pull/176).
+Les résultats ci-dessous proviennent des benchmarks documentés dans mes pull requests. Ils comparent le code avant et après modification dans les conditions indiquées ; ce ne sont pas des gains universels garantis en production.
+
+### CrowdSec
+
+[Moteur collaboratif de détection et de prévention d'intrusions](https://github.com/crowdsecurity/crowdsec/pulls?q=is%3Apr+author%3ATheGeeKing). Optimisation du moteur de recherche et de la maintenance des données SQLite, PostgreSQL et MySQL.
+
+- [Recherche de décisions par IP, PR #4955](https://github.com/crowdsecurity/crowdsec/pull/4955), fusionnée : sur SQLite, 1,57 million de décisions générées dont 200 000 actives, 8 clients. Temps CPU par recherche de 46,9 à 0,6 ms (−99 %), latence médiane de 45,8 à 1 ms (−98 %), débit de 169 à 6 194 recherches/s. L'index existant est utilisé en énumérant les débuts de réseaux susceptibles de contenir l'IP.
+- [Collecte des métriques Prometheus, PR #4954](https://github.com/crowdsecurity/crowdsec/pull/4954), fusionnée : 0,67 à 0,16 s (−75 %), médiane de six mesures sur une copie de la même base SQLite. Index composite sur la décision associée à une alerte et son origine ; migration du schéma incluse.
+- [Nettoyage périodique des alertes, PR #4956](https://github.com/crowdsecurity/crowdsec/pull/4956), fusionnée : 1 141 à 109 ms de temps CPU (−90 %) pendant deux nettoyages sans suppression, sur SQLite avec 50 000 alertes et 300 000 événements. Lors du nettoyage effectif, 828 à 375 ms. Recherche du dernier ID et accès indexé aux éléments orphelins.
+- [Pagination des alertes, PR #4958](https://github.com/crowdsecurity/crowdsec/pull/4958), fusionnée : sur SQLite avec 20 000 alertes générées, la liste complète passe de 27,5 à 5,5 s (5× plus rapide). Pagination par identifiant au lieu d'OFFSET ; requêtes adaptées à PostgreSQL. Certaines recherches très sélectives sous PostgreSQL peuvent être plus lentes, comme documenté dans la PR.
+- [Recherche d'alertes par IP, PR #4957](https://github.com/crowdsecurity/crowdsec/pull/4957), fusionnée : sur SQLite, 50 000 alertes générées, récupération d'une alerte de 467 à 1 ms et de 5 000 alertes de 500 à 51 ms. Cette optimisation complète celle de la recherche de décisions par IP ; elle n'est pas comptée comme un gain indépendant sur la carte.
+
+### Hydranos
+
+[Client BitTorrent auto-hébergé en Rust](https://github.com/Kheopsian/Hydranos/pulls?q=is%3Apr+author%3ATheGeeKing). PR fusionnées :
+
+- [PR #142](https://github.com/Kheopsian/Hydranos/pull/142) : tâches d'annonce lancées à la demande au lieu de milliers de workers permanents. Sur un jeu local de 100 torrents, mémoire allouée jemalloc de 68,9 à 12,8 Mio (−81 %) et mémoire active hors cache de fichiers inactif de 83,4 à 26,4 Mio (−68 %).
+- [PR #301](https://github.com/Kheopsian/Hydranos/pull/301) : réduction des copies et du coût du chiffrement en upload. CPU de 6,0 à 3,7 s/Go avec 4 pairs rapides (−38 %), et de 5,0 à 3,1 s/Go avec 32 pairs limités ; torrent en cache, Docker, réseau loopback.
+- [PR #299](https://github.com/Kheopsian/Hydranos/pull/299) : sérialisation directe des lignes de torrents. Sur 20 000 torrents, la liste limitée à 10 entrées passe de 764 à 153 ms CPU (−80 %) et la liste complète de 719 à 225 ms (−69 %).
+- [PR #300](https://github.com/Kheopsian/Hydranos/pull/300) : ouverture des connexions chiffrées, jusqu'à −71 % CPU par connexion (torrent en pause) et −64 % en seeding. Test Docker avec 20 000 torrents et 500 connexions/s.
+
+### CrowdSec Web UI
+
+[Interface web de gestion de CrowdSec](https://github.com/TheDuffman85/crowdsec-web-ui/pulls?q=is%3Apr+author%3ATheGeeKing).
+
+- [PR #609](https://github.com/TheDuffman85/crowdsec-web-ui/pull/609), fusionnée : test Docker de 300 000 alertes et 300 000 décisions, mémoire PSS cumulée du conteneur au repos de 3 263 à 1 129 Mo (−65 %), au pic de 3 514 à 1 907 Mo (−46 %). Premier tableau de bord filtré après synchronisation, de 57 à 11,3 s (−80 %). Optimisation des processus auxiliaires, du cache SQLite, des données du tableau de bord et de l'import initial.
+- Autres PR fusionnées : correction de plantages, fiabilité des notifications, requêtes concurrentes du tableau de bord et résilience de la synchronisation.
+
+### CrowdSec Firewall Bouncer
+
+[Composant qui applique les décisions CrowdSec au pare-feu](https://github.com/crowdsecurity/cs-firewall-bouncer/pulls?q=is%3Apr+author%3ATheGeeKing). Mesures sur des PR ouvertes :
+
+- [PR #532](https://github.com/crowdsecurity/cs-firewall-bouncer/pull/532) : lecture des listes nftables jusqu'à 6,6× plus rapide sur 200 000 éléments avec expiration, sous WSL2, grâce à l'augmentation du tampon de réception netlink.
+- [PR #531](https://github.com/crowdsecurity/cs-firewall-bouncer/pull/531) : comptage des IP bloquées, de 93 à 8,6 s de CPU (−91 %) et de 4,7 à 0,5 Go d'allocations mémoire cumulées (−89 %) ; évite de relire la totalité des ensembles à chaque collecte de métriques.
+
+### OwnTracks
+
+Solution auto-hébergée de suivi des déplacements. Contributions sur [Android](https://github.com/owntracks/android/pulls?q=is%3Apr+author%3ATheGeeKing), [Recorder](https://github.com/owntracks/recorder/pulls?q=is%3Apr+author%3ATheGeeKing) et [Frontend](https://github.com/owntracks/frontend/pulls?q=is%3Apr+author%3ATheGeeKing).
+
+- [−93 % de temps de chargement de l'historique](https://github.com/owntracks/recorder/pull/600), PR ouverte sur Recorder : de 125 à 8,5 s sur 205 685 positions générées sans `tzname`.
+- [−99,8 % de temps de blocage à l'affichage des positions](https://github.com/owntracks/frontend/pull/176), PR fermée sans fusion sur Frontend : de 25 s cumulées à moins de 0,05 s pour 30 543 positions sous Chromium.
+
+### Autres contributions fusionnées
+
+- [Spicetify CLI](https://github.com/spicetify/cli/pulls?q=is%3Apr+author%3ATheGeeKing) : mises à jour de la correspondance des classes CSS de Spotify, compatibilité des thèmes et des extensions, configuration et intégration du marketplace. [PR #1046](https://github.com/spicetify/cli/pull/1046) : remappage de 183 classes CSS et fusion manuelle confirmée par le mainteneur.
+- [PronotePy](https://github.com/bain3/pronotepy/pulls?q=is%3Apr+author%3ATheGeeKing) : typage, refactorisation et améliorations de l'API Python.
+- [RSSHub](https://github.com/DIYgod/RSSHub/pulls?q=is%3Apr+author%3ATheGeeKing).
 
 ## Projets personnels
 
